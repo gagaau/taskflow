@@ -38,6 +38,10 @@ Gerenciador de tarefas usando React + TypeScript com CRUD, filtros, ordenação,
 
 https://taskflow-fawn-eight.vercel.app/
 
+>>> Screenshot:
+
+![Tela do TaskFlow](./screenshots/taskflow.png)
+
 >>>>> Autor:
 
 Feito por Gabriel Henrique.
