@@ -36,7 +36,7 @@ Gerenciador de tarefas usando React + TypeScript com CRUD, filtros, ordenação,
 
 >>> Deploy:
 
-- ...
+https://taskflow-fawn-eight.vercel.app/
 
 >>>>> Autor:
 
