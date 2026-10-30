@@ -1,126 +1,66 @@
-import { useEffect, useState } from "react";
+"use client";
+
+import { useState } from "react";
 import type { NewTaskData, Task, TaskPriority } from "../../types/task";
 
 type TaskFormProps = {
-  onAddTask: (newTaskData: NewTaskData) => void;
-  onUpdateTask: (updatedTaskData: NewTaskData) => void;
+  onAddTask: (task: NewTaskData) => void;
+  salvando: boolean;
+  onUpdateTask: (task: NewTaskData) => void;
   editingTask: Task | null;
   onCancelEdit: () => void;
 };
 
-function TaskForm({
-  onAddTask,
-  onUpdateTask,
-  editingTask,
-  onCancelEdit,
-}: TaskFormProps) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [priority, setPriority] = useState<TaskPriority>("medium");
-  const [category, setCategory] = useState("");
-  const [dueDate, setDueDate] = useState("");
-
-  useEffect(() => {
-    if (editingTask !== null) {
-      setTitle(editingTask.title);
-      setDescription(editingTask.description);
-      setPriority(editingTask.priority);
-      setCategory(editingTask.category);
-      setDueDate(editingTask.dueDate);
-    }
-  }, [editingTask]);
-
-  function clearForm() {
-    setTitle("");
-    setDescription("");
-    setPriority("medium");
-    setCategory("");
-    setDueDate("");
-  }
+function TaskForm({ onAddTask, onUpdateTask, editingTask, onCancelEdit, salvando }: TaskFormProps) {
+  const [title, setTitle] = useState(editingTask?.title ?? "");
+  const [description, setDescription] = useState(editingTask?.description ?? "");
+  const [priority, setPriority] = useState<TaskPriority>(editingTask?.priority ?? "medium");
+  const [category, setCategory] = useState(editingTask?.category ?? "");
+  const [dueDate, setDueDate] = useState(editingTask?.dueDate ?? "");
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (title.trim() === "") {
-      alert("Digite um título para a tarefa.");
+      window.alert("Digite um título para a tarefa.");
       return;
     }
 
     const taskData: NewTaskData = {
       title: title.trim(),
       description: description.trim(),
-      priority: priority,
-      category: category.trim() === "" ? "Geral" : category.trim(),
-      dueDate: dueDate,
+      priority,
+      category: category.trim() || "Geral",
+      dueDate,
     };
 
     if (editingTask !== null) {
       onUpdateTask(taskData);
-    } else {
+    }
+    else {
       onAddTask(taskData);
     }
-
-    clearForm();
-  }
-
-  function handleCancelEdit() {
-    onCancelEdit();
-    clearForm();
   }
 
   return (
     <form className="task-form" onSubmit={handleSubmit}>
-      <h2>{editingTask !== null ? "Editar tarefa" : "Adicionar tarefa"}</h2>
+      <label htmlFor="task-title">Nome da tarefa</label>
+      <input id="task-title" autoFocus required maxLength={100} type="text" placeholder="Ex: Preparar apresentação" value={title} onChange={(event) => setTitle(event.target.value)} />
 
-      <input
-        type="text"
-        placeholder="Título da tarefa"
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
-      />
+      <label htmlFor="task-description">Descrição <span>(opcional)</span></label>
+      <textarea id="task-description" maxLength={500} placeholder="Detalhes que você não quer esquecer..." value={description} onChange={(event) => setDescription(event.target.value)} />
 
-      <textarea
-        placeholder="Descrição"
-        value={description}
-        onChange={(event) => setDescription(event.target.value)}
-      />
+      <div className="form-row">
+        <div><label htmlFor="task-priority">Prioridade</label><select id="task-priority" value={priority} onChange={(event) => setPriority(event.target.value as TaskPriority)}><option value="low">Baixa</option><option value="medium">Média</option><option value="high">Alta</option></select></div>
+        <div><label htmlFor="task-due-date">Prazo <span>(opcional)</span></label><input id="task-due-date" type="date" value={dueDate} onChange={(event) => setDueDate(event.target.value)} /></div>
+      </div>
 
-      <select
-        value={priority}
-        onChange={(event) => setPriority(event.target.value as TaskPriority)}
-      >
-        <option value="low">Baixa</option>
-        <option value="medium">Média</option>
-        <option value="high">Alta</option>
-      </select>
-
-      <input
-        type="text"
-        placeholder="Categoria"
-        value={category}
-        onChange={(event) => setCategory(event.target.value)}
-      />
-
-      <input
-        type="date"
-        value={dueDate}
-        onChange={(event) => setDueDate(event.target.value)}
-      />
+      <label htmlFor="task-category">Categoria</label>
+      <input id="task-category" maxLength={40} type="text" placeholder="Ex: Trabalho, pessoal..." value={category} onChange={(event) => setCategory(event.target.value)} />
 
       <div className="form-actions">
-        <button className="btn btn-primary" type="submit">
-          {editingTask !== null ? "Salvar alterações" : "Adicionar tarefa"}
-        </button>
-
-        {editingTask !== null && (
-          <button
-            className="btn btn-secondary"
-            type="button"
-            onClick={handleCancelEdit}
-          >
-            Cancelar edição
-          </button>
-        )}
+        <button type="submit" disabled={salvando} className="btn btn-primary">{salvando ? "Salvando..." : editingTask === null ? "+ Adicionar tarefa" : "Salvar alterações"}</button>
+        {editingTask !== null && <button type="button" className="btn btn-secondary" disabled={salvando} onClick={onCancelEdit}>Cancelar edição</button>}
       </div>
     </form>
   );

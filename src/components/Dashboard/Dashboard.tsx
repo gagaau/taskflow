@@ -6,64 +6,21 @@ type DashboardProps = {
 
 function Dashboard({ tasks }: DashboardProps) {
   const totalTasks = tasks.length;
-
   const pendingTasks = tasks.filter((task) => task.status === "pending").length;
   const progressTasks = tasks.filter((task) => task.status === "progress").length;
   const completedTasks = tasks.filter((task) => task.status === "completed").length;
-  const cancelledTasks = tasks.filter((task) => task.status === "cancelled").length;
 
-  const today = new Date().toISOString().split("T")[0];
-
-  const overdueTasks = tasks.filter((task) => {
-    const isActive = task.status === "pending" || task.status === "progress";
-    const isOverdue = task.dueDate !== "" && task.dueDate < today;
-
-    return isActive && isOverdue;
-  }).length;
-
-  const progressPercentage =
-    totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+  const percentage = totalTasks > 0 ? Math.round(completedTasks / totalTasks * 100) : 0;
 
   return (
-    <section className="dashboard">
-      <h2>Resumo</h2>
-
+    <section className="dashboard" aria-label="Resumo das tarefas">
       <div className="dashboard-grid">
-        <article className="dashboard-card">
-          <h3>Total</h3>
-          <p>{totalTasks}</p>
-        </article>
-
-        <article className="dashboard-card">
-          <h3>Pendentes</h3>
-          <p>{pendingTasks}</p>
-        </article>
-
-        <article className="dashboard-card">
-          <h3>Em andamento</h3>
-          <p>{progressTasks}</p>
-        </article>
-
-        <article className="dashboard-card">
-          <h3>Concluídas</h3>
-          <p>{completedTasks}</p>
-        </article>
-
-        <article className="dashboard-card">
-          <h3>Canceladas</h3>
-          <p>{cancelledTasks}</p>
-        </article>
-
-        <article className="dashboard-card">
-          <h3>Atrasadas</h3>
-          <p>{overdueTasks}</p>
-        </article>
-
-        <article className="dashboard-card">
-          <h3>Progresso</h3>
-          <p>{progressPercentage}%</p>
-        </article>
+        <article className="dashboard-card total"><div className="kpi-top"><span>Total de tarefas</span><span className="kpi-icon">▦</span></div><strong>{totalTasks}</strong><small>Tarefas registradas</small></article>
+        <article className="dashboard-card pending"><div className="kpi-top"><span>Pendentes</span><span className="kpi-icon">◷</span></div><strong>{pendingTasks}</strong><small>Aguardando início</small></article>
+        <article className="dashboard-card ongoing"><div className="kpi-top"><span>Em andamento</span><span className="kpi-icon">↗</span></div><strong>{progressTasks}</strong><small>Em desenvolvimento</small></article>
+        <article className="dashboard-card done"><div className="kpi-top"><span>Concluídas</span><span className="kpi-icon">✓</span></div><strong>{completedTasks}</strong><small>Entregas realizadas</small></article>
       </div>
+      <div className="progress-panel"><div><div className="progress-heading"><strong>Seu progresso</strong><span>{percentage}% concluído</span></div><p>Cada tarefa finalizada é mais um passo na direção certa.</p></div><div className="progress-track" role="progressbar" aria-valuenow={percentage} aria-valuemin={0} aria-valuemax={100} aria-label="Percentual de tarefas concluídas"><div style={{ width: `${percentage}%` }} /></div></div>
     </section>
   );
 }

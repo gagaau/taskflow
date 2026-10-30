@@ -1,47 +1,43 @@
-PROJETO: TaskFlow
+# TaskFlow
 
-Gerenciador de tarefas usando React + TypeScript com CRUD, filtros, ordenação, dashboard e localStorage.
+Aplicação de gerenciamento de tarefas desenvolvida com Next.js, React, TypeScript e MySQL.
 
->>> Funcionalidades:
+## Funcionalidades
 
-- Criar, editar e remover tarefas.
-- Alterar status da tarefa.
-- Status: pendente, em andamento, concluída e cancelada.
-- Definir prioridade da tarefa.
-- Prioridades: baixa, média e alta.
-- Definir categoria e data da tarefa.
-- Buscar tarefas pelo texto.
-- Filtrar por status, prioridade e categoria.
-- Ordenar tarefas.
-- Dashboard com resumo das tarefas.
-- Dados salvos no localStorage.
-- Layout responsivo.
+- Cadastro e login de usuários
+- Criação, edição e exclusão de tarefas
+- Tarefas separadas por usuário
+- Status, prioridades, categorias e prazos
+- Filtros e dashboard de tarefas
+- Tema claro e escuro
 
->>> Tecnologias usadas:
+## Tecnologias
 
-- React.
-- TypeScript.
-- CSS.
-- localStorage.
-- Vite.
+- Next.js
+- React
+- TypeScript
+- MySQL / TiDB Cloud
 
->>> Como rodar o projeto:
+## Executando localmente
 
-- npm install
-- npm run dev
+Instale as dependências:
 
->>> Status:
+`npm install`
 
-- Projeto finalizado para o portfólio.
+Crie o banco `taskflow_db` e execute o arquivo `database/schema.sql`.
 
->>> Deploy:
+Copie `.env.example` para `.env.local` e configure os dados de conexão com o banco.
 
-https://taskflow-fawn-eight.vercel.app/
+Inicie o projeto:
 
->>> Screenshot:
+`npm run dev`
 
-![Tela do TaskFlow](./screenshots/taskflow.png)
+A aplicação estará disponível em `http://localhost:3000`, caso a porta esteja livre.
 
->>>>> Autor:
+## Verificações
 
-Feito por Gabriel Henrique.
+`npm run lint`
+
+`npm run typecheck`
+
+`npm run build`

@@ -1,3 +1,5 @@
+"use client";
+
 import type { Task } from "../../types/task";
 
 type TaskCardProps = {
@@ -10,115 +12,27 @@ type TaskCardProps = {
   onEdit: (task: Task) => void;
 };
 
-function TaskCard({
-  task,
-  onDelete,
-  onCancel,
-  onComplete,
-  onReopen,
-  onStart,
-  onEdit,
-}: TaskCardProps) {
-  const statusText = {
-    pending: "Pendente",
-    progress: "Em andamento",
-    completed: "Concluída",
-    cancelled: "Cancelada",
-  };
+const statusText = { pending: "Pendente", progress: "Em andamento", completed: "Concluída", cancelled: "Cancelada" };
+const priorityText = { low: "Baixa", medium: "Média", high: "Alta" };
 
-  const priorityText = {
-    low: "Baixa",
-    medium: "Média",
-    high: "Alta",
-  };
+function formatDate(date: string) {
+  return date === "" ? "Sem prazo" : date.split("-").reverse().join("/");
+}
 
-  function formatDate(date: string) {
-    if (date === "") {
-      return "Sem prazo";
-    }
-
-    return date.split("-").reverse().join("/");
-  }
-
+function TaskCard({ task, onDelete, onComplete, onCancel, onReopen, onStart, onEdit }: TaskCardProps) {
   return (
-    <article className="task-card">
+    <article className={`task-card ${task.status === "completed" ? "task-card-completed" : ""}`}>
       <div className="task-card-header">
-        <div>
-          <h2>{task.title}</h2>
-          <p>{task.description}</p>
-        </div>
-
-        <div className="task-card-badges">
-          <span className={`badge status-${task.status}`}>
-            {statusText[task.status]}
-          </span>
-
-          <span className={`badge priority-${task.priority}`}>
-            {priorityText[task.priority]}
-          </span>
-        </div>
+        <div className="task-card-title"><span className={`task-status-indicator status-dot-${task.status}`} aria-hidden="true" /><div><h3>{task.title}</h3><p>{task.description || "Sem descrição adicional."}</p></div></div>
+        <div className="task-card-badges"><span className={`badge status-${task.status}`}>{statusText[task.status]}</span><span className={`badge priority-${task.priority}`}>{priorityText[task.priority]}</span></div>
       </div>
-
-      <div className="task-card-info">
-        <p>Categoria: {task.category}</p>
-        <p>Prazo: {formatDate(task.dueDate)}</p>
-        <p>Criada em: {formatDate(task.createdAt)}</p>
-
-        {task.completedAt && (
-          <p>Concluída em: {formatDate(task.completedAt)}</p>
-        )}
-      </div>
-
+      <div className="task-card-info"><span>▤ {task.category}</span><span>◷ {formatDate(task.dueDate)}</span>{task.completedAt && <span>✓ Concluída em {formatDate(task.completedAt)}</span>}</div>
       <div className="task-card-actions">
-        {task.status === "pending" && (
-          <button
-            className="btn btn-primary"
-            onClick={() => onStart(task.id)}
-          >
-            Iniciar
-          </button>
-        )}
-
-        {(task.status === "pending" || task.status === "progress") && (
-          <>
-            <button
-              className="btn btn-success"
-              onClick={() => onComplete(task.id)}
-            >
-              Concluir
-            </button>
-
-            <button
-              className="btn btn-warning"
-              onClick={() => onCancel(task.id)}
-            >
-              Cancelar
-            </button>
-          </>
-        )}
-
-        {(task.status === "completed" || task.status === "cancelled") && (
-          <button
-            className="btn btn-primary"
-            onClick={() => onReopen(task.id)}
-          >
-            Reabrir
-          </button>
-        )}
-
-        <button
-          className="btn btn-secondary"
-          onClick={() => onEdit(task)}
-        >
-          Editar
-        </button>
-
-        <button
-          className="btn btn-danger"
-          onClick={() => onDelete(task.id)}
-        >
-          Excluir
-        </button>
+        {task.status === "pending" && <button className="btn btn-action" onClick={() => onStart(task.id)}>Iniciar</button>}
+        {(task.status === "pending" || task.status === "progress") && <><button className="btn btn-success" onClick={() => onComplete(task.id)}>✓ Concluir</button><button className="btn btn-ghost" onClick={() => onCancel(task.id)}>Cancelar</button></>}
+        {(task.status === "completed" || task.status === "cancelled") && <button className="btn btn-action" onClick={() => onReopen(task.id)}>Reabrir</button>}
+        <button className="btn btn-ghost" onClick={() => onEdit(task)}>Editar</button>
+        <button className="btn btn-delete" onClick={() => onDelete(task.id)}>Excluir</button>
       </div>
     </article>
   );

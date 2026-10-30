@@ -25,3 +25,6 @@ export type NewTaskData = {
 export type TaskStatusFilter = TaskStatus | "all";
 
 export type TaskPriorityFilter = TaskPriority | "all";
+export type TaskActionResult =
+  | { ok: true; tasks: Task[]; message: string }
+  | { ok: false; error: string };

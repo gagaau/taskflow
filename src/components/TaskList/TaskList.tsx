@@ -11,37 +11,12 @@ type TaskListProps = {
   onEdit: (task: Task) => void;
 };
 
-function TaskList({
-  tasks,
-  onDelete,
-  onCancel,
-  onComplete,
-  onReopen,
-  onStart,
-  onEdit,
-}: TaskListProps) {
+function TaskList({ tasks, onDelete, onComplete, onCancel, onReopen, onStart, onEdit }: TaskListProps) {
   if (tasks.length === 0) {
-    return <p className="empty-message">Nenhuma tarefa encontrada.</p>;
+    return <div className="empty-message"><div className="empty-icon">☑</div><h3>Nenhuma tarefa por aqui</h3><p>Altere os filtros ou adicione uma nova tarefa para começar.</p></div>;
   }
 
-  return (
-    <section className="task-list">
-      {tasks.map((task) => {
-        return (
-          <TaskCard
-            key={task.id}
-            task={task}
-            onCancel={onCancel}
-            onDelete={onDelete}
-            onComplete={onComplete}
-            onReopen={onReopen}
-            onStart={onStart}
-            onEdit={onEdit}
-          />
-        );
-      })}
-    </section>
-  );
+  return <div className="task-list">{tasks.map((task) => <TaskCard key={task.id} task={task} onDelete={onDelete} onComplete={onComplete} onCancel={onCancel} onReopen={onReopen} onStart={onStart} onEdit={onEdit} />)}</div>;
 }
 
 export default TaskList;
